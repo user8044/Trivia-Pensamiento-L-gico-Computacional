@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trivia Pensamiento Lógico Computacional</title>
+  <style>
+    body {
+      font-family: 'Orbitron', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-image: url('fondo.png'); 
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      flex-direction: column;
+    }
+    .container {
+      background: rgba(0,0,0,0.7);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(0,255,204,0.8);
+      max-width: 600px;
+      width: 90%;
+      animation: glow 2s infinite alternate;
+      position: relative;
+    }
+    @keyframes glow {
+      from { box-shadow: 0 0 15px #00ffcc; }
+      to   { box-shadow: 0 0 35px #00ffff; }
+    }
+    h1 {
+      font-size: 40px;
+      margin-bottom: 20px;
+      text-shadow: 0 0 12px #00ffff;
+    }
+    .question {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+    .options button {
+      display: block;
+      width: 100%;
+      margin: 12px 0;
+      padding: 12px;
+      background: #00ffff33;
+      color: white;
+      border: 2px solid #00ffff;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .options button:hover {
+      background: #00ffff55;
+    }
+    .feedback {
+      margin-top: 15px;
+      font-weight: bold;
+      min-height: 24px;
+    }
+    #retry {
+      display: none;
+      margin-top: 20px;
+      padding: 12px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      background: #ff0080;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    #retry:hover {
+      background: #ff3399;
+    }
+    .emoji-feedback {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      font-size: 80px;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .show {
+      opacity: 1;
+    }
+    .gif-container {
+      margin-top: 20px;
+    }
+    .gif-container img {
+      width: 250px; 
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0,255,204,0.8);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Trivia Pensamiento Lógico Computacional</h1>
+    <div id="quiz">
+      <div class="question" id="question"></div>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+    
+    <div class="gif-container">
+      <img id="question-gif" src="img1.gif" alt="GIF animado">
+    </div>
+
+    <button id="retry">🔄 Reintentar</button>
+    <div id="emoji-feedback" class="emoji-feedback"></div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "¿Cuál es la función de la fórmula =BUSCARV en Excel?",
+        options: [
+          "Contar el número de celdas que contienen números",
+          "Buscar un valor en la primera columna de una tabla y devolver un valor en la misma fila desde otra columna",
+          "Sumar un rango de celdas",
+          "Ordenar un rango de celdas"
+        ],
+        answer: "Buscar un valor en la primera columna de una tabla y devolver un valor en la misma fila desde otra columna",
+        gif: "img1.gif"
+      },
+      {
+        question: "En programación, ¿qué es un algoritmo?",
+        options: [
+          "Un tipo de computadora",
+          "Una secuencia de pasos ordenados para resolver un problema",
+          "Un error en el código",
+          "Un lenguaje de programación"
+        ],
+        answer: "Una secuencia de pasos ordenados para resolver un problema",
+        gif: "img2.gif"
+      },
+      {
+        question: "¿Qué hace la función =SI en Excel?",
+        options: [
+          "Ordena un rango de celdas",
+          "Cuenta el número de celdas que contienen números",
+          "Devuelve un valor si una condición es verdadera y otro valor si es falsa",
+          "Suma un rango de celdas"
+        ],
+        answer: "Devuelve un valor si una condición es verdadera y otro valor si es falsa",
+        gif: "img3.gif"
+      },
+      {
+        question: "¿Cuál es la estructura de decisión básica en la lógica computacional?",
+        options: ["FOR", "WHILE", "IF-ELSE", "SWITCH"],
+        answer: "IF-ELSE",
+        gif: "img4.gif"
+      },
+      {
+        question: "¿Qué representa la celda B3 en Excel?",
+        options: [
+          "Columna 3, Fila B",
+          "B y 3 no existen",
+          "Columna B, Fila 3",
+          "Fila B, Columna 3"
+        ],
+        answer: "Columna B, Fila 3",
+        gif: "img5.gif"
+      },
+      {
+        question: "En pensamiento lógico, un ciclo que se repite hasta que se cumpla una condición es:",
+        options: ["Una función", "Un arreglo", "Un bucle", "Una variable"],
+        answer: "Un bucle",
+        gif: "img6.gif"
+      },
+      {
+        question: "¿Qué fórmula calcula el promedio de las celdas A1 a A5 en Excel?",
+        options: ["=MAX(A1:A5)", "=MEDIANA(A1:A5)", "=PROMEDIO(A1:A5)", "=SUMA(A1:A5)"],
+        answer: "=PROMEDIO(A1:A5)",
+        gif: "img7.gif"
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const emojiDiv = document.getElementById("emoji-feedback");
+    const gifImg = document.getElementById("question-gif");
+
+    function loadQuestion() {
+      const q = questions[currentQuestion];
+      document.getElementById("question").innerText = q.question;
+      const optionsDiv = document.getElementById("options");
+      optionsDiv.innerHTML = "";
+      document.getElementById("feedback").innerText = "";
+
+      gifImg.src = q.gif; // Cambiar GIF según la pregunta
+
+      q.options.forEach(option => {
+        const btn = document.createElement("button");
+        btn.innerText = option;
+        btn.onclick = () => checkAnswer(option);
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selected) {
+      const feedback = document.getElementById("feedback");
+      let emoji = "";
+      if (selected === questions[currentQuestion].answer) {
+        feedback.innerText = "✅ ¡Correcto!";
+        feedback.style.color = "lime";
+        score++;
+        emoji = "✅";
+      } else {
+        feedback.innerText = "❌ Incorrecto";
+        feedback.style.color = "red";
+        emoji = "❌";
+      }
+
+      emojiDiv.innerText = emoji;
+      emojiDiv.classList.add("show");
+
+      currentQuestion++;
+      setTimeout(() => {
+        emojiDiv.classList.remove("show");
+        if (currentQuestion < questions.length) {
+          loadQuestion();
+        } else {
+          showResults();
+        }
+      }, 1000);
+    }
+
+    function showResults() {
+      document.getElementById("quiz").innerHTML = `
+        <div class="feedback">🎉 Has terminado el quiz!<br>Tu puntuación: ${score} / ${questions.length}</div>
+      `;
+      gifImg.style.display = "none"; // Ocultar GIF al finalizar
+      document.getElementById("retry").style.display = "block";
+    }
+
+    document.getElementById("retry").onclick = () => {
+      currentQuestion = 0;
+      score = 0;
+      gifImg.style.display = "block"; // Mostrar GIF nuevamente
+      document.getElementById("retry").style.display = "none";
+      loadQuestion();
+    };
+
+    loadQuestion();
+  </script>
+</body>
+</html>
